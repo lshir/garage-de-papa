@@ -30,10 +30,14 @@
     ansible.builtin.user:
       name: git
       state: present
-
   - name: Add 'git' to the sudo group
     ansible.builtin.user:
       name: git
+      groups: sudo
+      append: true
+  - name: Add current user to the sudo group
+    ansible.builtin.user:
+      name: '{{ ansible_user }}'
       groups: sudo
       append: true
 
