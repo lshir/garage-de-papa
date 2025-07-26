@@ -1,0 +1,14 @@
+- name: FreeBSD setup
+  hosts: storagehosts
+  tasks:
+  - name: Install Git
+    ansible.builtin.pkgng:
+      name: git
+      state: present
+    when: ansible_distribution == 'FreeBSD'  
+  - name: Install Bash
+    ansible.builtin.pkgng:
+      name: bash
+      state: present
+    when: ansible_distribution == 'FreeBSD'  
+

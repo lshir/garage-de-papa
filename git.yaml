@@ -1,0 +1,23 @@
+- name: Add git to sudo group
+  hosts: storagehosts
+  become: true
+  tasks:
+  - name: Create a new user 'git'
+    ansible.builtin.user:
+      name: git
+      state: present
+  - name: Add 'git' to the sudo group
+    ansible.builtin.user:
+      name: git
+      groups: sudo
+      append: true
+
+- name: git server
+  hosts: storagehosts
+  become: yes
+  tasks:
+  - name: Install Git (Debian)
+    apt:
+      name: git
+      state: present
+    when: ansible_os_family == "Debian"

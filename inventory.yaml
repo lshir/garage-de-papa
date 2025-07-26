@@ -1,4 +1,4 @@
-storagehosts:
+debianhosts:
   hosts:
     # asusfree:
     #   ansible_host: asusfree
@@ -8,6 +8,10 @@ storagehosts:
     debas:
       ansible_host: 10.0.0.189
       ansible_user: shirl
+
+storagehosts:
+  children:
+    debianhosts:
 
 nebulahosts:
   hosts:
