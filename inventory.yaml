@@ -1,0 +1,22 @@
+storagehosts:
+  hosts:
+    # asusfree:
+    #   ansible_host: asusfree
+    razkwaz:
+      ansible_host: razkwaz
+      ansible_user: shir
+    # razkwaz:
+    #   ansible_host: razkwaz
+    #   ansible_user: shir
+
+nebulahosts:
+  hosts:
+    lighthouse:
+      ansible_host: oceanlight
+      ansible_user: root
+    razkwaz:
+      ansible_host: razkwaz
+      ansible_user: shir
+    popos:
+      ansible_host: pop-os
+      ansible_user: shirl

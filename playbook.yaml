@@ -1,0 +1,62 @@
+- name: My first play
+  hosts: storagehosts
+  tasks:
+   - name: Ping my hosts
+     ansible.builtin.ping:
+
+   - name: Print message
+     ansible.builtin.debug:
+       msg: Hello world
+
+- name: FreeBSD setup
+  hosts: storagehosts
+  tasks:
+  - name: Install Git
+    ansible.builtin.pkgng:
+      name: git
+      state: present
+    when: ansible_distribution == 'FreeBSD'  
+  - name: Install Bash
+    ansible.builtin.pkgng:
+      name: bash
+      state: present
+    when: ansible_distribution == 'FreeBSD'  
+
+- name: Add user to sudo group using Ansible user module
+  hosts: storagehosts
+  become: true
+  tasks:
+  - name: Create a new user 'git'
+    ansible.builtin.user:
+      name: git
+      state: present
+
+  - name: Add 'git' to the sudo group
+    ansible.builtin.user:
+      name: git
+      groups: sudo
+      append: true
+
+
+- name: git server
+  hosts: storagehosts
+  become: yes
+  tasks:
+  - name: Install Git (Debian)
+    apt:
+      name: git
+      state: present
+    when: ansible_os_family == "Debian"
+  # - name: Create git user
+  #   ansible.builtin.shell:
+  #     adduser git
+  #   register: result
+  #   failed_when: result.rc == 1 and "already exists" not in result.stderr
+  #   changed_when: result.rc == 0
+  #   when: ansible_os_family == "Debian"
+  # - name: Create git user homedir
+  #   become: git
+  #   ansible.builtin.shell:
+  #     cmd: mkdir .ssh && chmod 700 .ssh && touch .ssh/authorized_keys && chmod 600 .ssh/authorized_keys
+  #     chdir: /home/git
+
