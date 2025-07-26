@@ -5,9 +5,9 @@ storagehosts:
     razkwaz:
       ansible_host: razkwaz
       ansible_user: shir
-    # razkwaz:
-    #   ansible_host: razkwaz
-    #   ansible_user: shir
+    debas:
+      ansible_host: 10.0.0.189
+      ansible_user: shirl
 
 nebulahosts:
   hosts:

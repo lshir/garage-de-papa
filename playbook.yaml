@@ -1,4 +1,4 @@
-- name: My first play
+- name: Ping hosts
   hosts: storagehosts
   tasks:
    - name: Ping my hosts
@@ -7,6 +7,18 @@
    - name: Print message
      ansible.builtin.debug:
        msg: Hello world
+
+- name: Add user to sudo group using Ansible user module
+  hosts: storagehosts
+  become: true
+  become_method: su
+  tasks:
+  - name: Add current user to the sudo group
+    ansible.builtin.user:
+      name: '{{ ansible_user }}'
+      groups: sudo
+      append: true
+
 
 - name: FreeBSD setup
   hosts: storagehosts
@@ -22,7 +34,7 @@
       state: present
     when: ansible_distribution == 'FreeBSD'  
 
-- name: Add user to sudo group using Ansible user module
+- name: Add git to sudo group
   hosts: storagehosts
   become: true
   tasks:
@@ -33,11 +45,6 @@
   - name: Add 'git' to the sudo group
     ansible.builtin.user:
       name: git
-      groups: sudo
-      append: true
-  - name: Add current user to the sudo group
-    ansible.builtin.user:
-      name: '{{ ansible_user }}'
       groups: sudo
       append: true
 
