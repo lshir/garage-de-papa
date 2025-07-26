@@ -1,12 +1,3 @@
-- name: Ping hosts
-  hosts: storagehosts
-  tasks:
-   - name: Ping my hosts
-     ansible.builtin.ping:
-   - name: Print message
-     ansible.builtin.debug:
-       msg: Hello world
-
 - name: Add user to sudo group using Ansible user module
   hosts: storagehosts
   become: true
