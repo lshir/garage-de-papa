@@ -1,0 +1,38 @@
+- name: Set up nebula on host
+  hosts: storagehosts
+  become: true
+  tasks:
+  - name: Check if nebula is already up
+    ansible.builtin.meta: end_host
+    when: nebula_host in ansible_facts.all_ipv4_addresses
+  - name: Copy the binary to host
+    ansible.builtin.copy:
+      src: /usr/bin/nebula
+      dest: /usr/bin/nebula
+      owner: root
+      group: root
+      mode: 'preserve'
+  - name: Make the /etc/nebula directory
+    ansible.builtin.file:
+      path: /etc/nebula
+      state: directory
+      mode: '0755'
+  - name: Copy the config to host
+    ansible.builtin.copy:
+      src: /etc/nebula/config.yaml
+      dest: /etc/nebula/config.yaml
+      owner: root
+      group: root
+      mode: 'preserve'
+  - name: Copy the ca.crt to host
+    ansible.builtin.copy:
+      src: /etc/nebula/ca.crt
+      dest: /etc/nebula/ca.crt
+      owner: root
+      group: root
+      mode: 'preserve'
+  # - name: Check if
+  #   ansible.builtin.meta: end_host
+  # - name: Make certificate
+  #   delegate_to: localhost
+  #   echo {{ inventory_hostname }}

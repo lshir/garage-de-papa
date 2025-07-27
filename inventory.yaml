@@ -5,9 +5,11 @@ debianhosts:
     razkwaz:
       ansible_host: razkwaz
       ansible_user: shir
+      nebula_host: 192.168.100.7
     debas:
       ansible_host: 10.0.0.189
       ansible_user: shirl
+      nebula_host: 192.168.100.9
 
 storagehosts:
   children:
