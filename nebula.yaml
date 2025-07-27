@@ -1,4 +1,4 @@
-- name: Set up nebula on host
+- name: Set up nebula binary and config on host
   hosts: storagehosts
   become: true
   tasks:
@@ -31,8 +31,16 @@
       owner: root
       group: root
       mode: 'preserve'
-  # - name: Check if
-  #   ansible.builtin.meta: end_host
-  # - name: Make certificate
-  #   delegate_to: localhost
-  #   echo {{ inventory_hostname }}
+
+- name: Set up nebula certificate
+  hosts: storagehosts
+  tasks:
+  - name: Check if the nebula directory is populated
+    stat: 
+      path: /etc/nebula/host.key
+    register: nebula_host_key
+  - name: Create the host key and cert
+    delegate_to: localhost
+    ansible.builtin.command: /usr/bin/echo TODO
+    when: not nebula_host_key.stat.exists
+    
