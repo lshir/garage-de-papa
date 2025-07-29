@@ -41,6 +41,22 @@
     register: nebula_host_key
   - name: Create the host key and cert
     delegate_to: localhost
-    ansible.builtin.command: /usr/bin/echo TODO
+    ansible.builtin.command:
+      cmd: nebula-cert sign -name '{{ nebula_hostname }}' -ip '{{ nebula_host }}/24' -groups "servers" -ca-crt /etc/nebula/ca.crt -ca-key /home/shirl/dev/nebula-config/ca.key
+      chdir: /home/shirl/dev/nebula-config
+      creates: '/home/shirl/dev/nebula-config/{{ nebula_hostname }}.*'
     when: not nebula_host_key.stat.exists
+  - name: Copy host key and cert to the host
+    become: true
+    ansible.builtin.copy:
+      src: '/home/shirl/dev/nebula-config/{{ nebula_hostname }}.crt'
+      dest: '/etc/nebula/host.crt'
+    when: not nebula_host_key.stat.exists
+  - name: Copy host key and cert to the host
+    become: true
+    ansible.builtin.copy:
+      src: '/home/shirl/dev/nebula-config/{{ nebula_hostname }}.key'
+      dest: '/etc/nebula/host.key'
+    when: not nebula_host_key.stat.exists
+    
     
