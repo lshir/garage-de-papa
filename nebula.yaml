@@ -58,5 +58,19 @@
       src: '/home/shirl/dev/nebula-config/{{ nebula_hostname }}.key'
       dest: '/etc/nebula/host.key'
     when: not nebula_host_key.stat.exists
-    
-    
+
+- name: Make the nebula systemd service Linux
+  hosts: debianhosts
+  become: true
+  tasks:
+  - name: Copy the systemd config
+    ansible.builtin.copy:
+      src: '/etc/systemd/system/nebula.service'
+      dest: '/etc/systemd/system/nebula.service'
+      owner: root
+      group: root
+      mode: 'preserve'
+  - name: Run the service
+    ansible.builtin.service:
+      name: nebula.service
+      state: started
