@@ -2,6 +2,12 @@ debianhosts:
   hosts:
     # asusfree:
     #   ansible_host: asusfree
+    popadder:
+      ansible_connection: local
+      ansible_host: localhost
+      ansible_user: shirl
+      nebula_hostname: popadder
+      nebula_host: 192.168.100.5
     razkwaz:
       ansible_host: razkwaz
       ansible_user: shir

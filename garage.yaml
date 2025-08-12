@@ -1,0 +1,50 @@
+- name: Set up garage binary
+  hosts: popadder
+  become: true
+  vars:
+    garage_rpc_secret: !vault |
+            $ANSIBLE_VAULT;1.1;AES256
+            37663361636465373834326131383539653130373531343766303433643037323164323464373836
+            6661316539383338343332353839666637623739363965650a623464336630653361333262313461
+            37346366326633326361346633323062613731376362663334306165363635363134646437336634
+            3039343833383935610a363362373763333430383735633436373332316634323435376432396232
+            61666331623166656637356263356430663565666436376266363739333538363831323330653331
+            62643235643631373639323933666437343365353438343363663666636237363839616636626162
+            30366265636438303262313362623631323063623635383939393665633462326135383539663264
+            30343362343235653734
+  tasks:
+  - name: Download the binary
+    ansible.builtin.get_url:
+      url: https://garagehq.deuxfleurs.fr/_releases/v2.0.0/x86_64-unknown-linux-musl/garage
+      dest: /usr/local/bin/garage
+  - name: Write the garage config
+    ansible.builtin.copy:
+      content: |
+        metadata_dir = "/tmp/meta"
+        data_dir = "/tmp/data"
+        db_engine = "sqlite"
+
+        replication_factor = 1
+
+        rpc_bind_addr = "[::]:3901"
+        rpc_public_addr = "127.0.0.1:3901"
+        rpc_secret = "{{ garage_rpc_secret }}"
+
+        [s3_api]
+        s3_region = "garage"
+        api_bind_addr = "[::]:3900"
+        root_domain = ".s3.garage.localhost"
+
+        [s3_web]
+        bind_addr = "[::]:3902"
+        root_domain = ".web.garage.localhost"
+        index = "index.html"
+
+        [k2v_api]
+        api_bind_addr = "[::]:3904"
+
+        [admin]
+        api_bind_addr = "[::]:3903"
+        admin_token = "$(openssl rand -base64 32)"
+        metrics_token = "$(openssl rand -base64 32)"
+      dest: /etc/garage.toml
